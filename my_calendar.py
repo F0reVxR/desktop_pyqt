@@ -10,7 +10,7 @@ from my_functions import Funcs
 app = QApplication(sys.argv)
 root = QWidget()
 listWidget = QListWidget()
-textEdit = QTextEdit()
+textEdit = QLineEdit()
 grid = QGridLayout()
 pushButton = QPushButton()
 buttonGroup = QButtonGroup(root)

@@ -1,15 +1,15 @@
 import os
 import pandas as pd
-from PyQt6.QtWidgets import QPushButton, QTextEdit, QListWidget
+from PyQt6.QtWidgets import QPushButton, QTextEdit, QListWidget, QLineEdit
 
 class Funcs:
     @staticmethod
     def textToWidget(
-        inputText: QTextEdit,
+        inputText: QLineEdit,
         listWidget: QListWidget,
         dateButton: QPushButton
     ):
-        text = inputText.toPlainText().strip()
+        text = inputText.text().strip()
         if not dateButton or not text:
             return
 
