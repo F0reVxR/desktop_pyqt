@@ -4,8 +4,9 @@ from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (QApplication, QTextEdit, QWidget, QVBoxLayout, QHBoxLayout,
                              QLineEdit, QRadioButton, QPushButton, QListWidget, QListWidgetItem,
                              QProgressBar, QButtonGroup, QSlider, QLabel, QMessageBox, QGridLayout)
-from functools import partial
 from my_functions import Funcs
+
+DATA_FILE = "data.csv"
 
 app = QApplication(sys.argv)
 root = QWidget()
@@ -20,13 +21,12 @@ pushButton.clicked.connect(
     lambda: Funcs.textToWidget(textEdit, listWidget, buttonGroup.checkedButton())
 )
 
-
 labelDaysList = ['ПН', 'ВТ', 'Ср', 'ЧТ', 'ПТ', 'СБ', 'ВС']
 
 today = datetime.date.today().replace(day=1).weekday()
 todayMonth = datetime.date.today().month
 todayYear = datetime.date.today().year
-monthDict = {1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
+monthDict = {0:31, 1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
 
 startMonth = [monthDict.get(todayMonth - 1) for _ in range(0, today)]
 midMonth = [i for i in range(1, monthDict.get(todayMonth) + 1)]
@@ -43,7 +43,12 @@ for j in range(0, len(labelDaysList)):
 for i in range(0, len(buttonList)):
     dateButton = QPushButton(str(buttonList[i]))
     dateButton.setCheckable(True)
+    dateButton.clicked.connect(
+        lambda: Funcs.getDateTasksInfo(DATA_FILE, dateButton, listWidget)
+    )
     buttonGroup.addButton(dateButton)
+    if i < today or i > len(startMonth) + len(midMonth):
+        dateButton.setEnabled(False)
     grid.addWidget(dateButton, i // 7 + 1, i % 7)
 
 grid.addWidget(listWidget, 7, 0, 3, 7)
